@@ -1,0 +1,7 @@
+package com.example.movieapp.ui.navigation
+
+sealed class NavRoutes(val route: String) {
+    object Splash : NavRoutes("splash")
+    object Login : NavRoutes("login")
+    object Signup : NavRoutes("signup")
+}
