@@ -1,3 +1,6 @@
+
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -11,6 +14,7 @@ android {
         version = release(36)
     }
 
+
     defaultConfig {
         applicationId = "com.example.movieapp"
         minSdk = 24
@@ -19,6 +23,28 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        val props = Properties()
+        props.load(project.rootProject.file("local.properties").inputStream())
+
+        val weatherKey = props.getProperty("TMDB_API_KEY") ?: ""
+        val tmbdAuth=props.getProperty("TMDB_AUTH") ?: ""
+
+        buildConfigField(
+            "String",
+            "TMDB_API_KEY",
+            "\"$weatherKey\""
+
+        )
+        buildConfigField("String","TMDB_AUTH",
+            "\"$tmbdAuth\"")
+
+
+
+
+
+
+
     }
 
     buildTypes {
@@ -39,6 +65,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig=true
     }
 }
 
@@ -64,12 +91,14 @@ dependencies {
 
     // Retrofit + Converter(used )
 
-    implementation(libs.retrofit)
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
     implementation("com.google.code.gson:gson:2.10.1")
 
     //For navigaation
-    implementation (libs.androidx.navigation.compose)
+    implementation("androidx.navigation:navigation-compose:2.8.0")
+
+
     // OkHttp (logging)
     implementation("com.squareup.okhttp3:logging-interceptor:5.0.0-alpha.14")
 

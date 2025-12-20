@@ -1,4 +1,4 @@
-package com.example.movieapp.ui.HomeScreen
+package com.example.movieapp.ui.Home
 
 
 
@@ -7,7 +7,8 @@ data class HomeScreenState(
     val popular: List<Movie> = emptyList(),
     val topRated: List<Movie> = emptyList(),
     val upcoming: List<Movie> = emptyList(),
-    val loading: Boolean = true,
-    val error: String = ""
+    val loading: Boolean = false,
+    val error: String? = null
+
 )
 

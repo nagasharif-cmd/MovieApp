@@ -30,27 +30,29 @@ class LoginViewmodel : ViewModel() {
             _state.value = s.copy(toastMessage = "please enter email and password ")
             return
         }
-        _state.value = s.copy(loading = true)
+        _state.value = _state.value.copy(loading = true)
         viewModelScope.launch {
             try {
+
                 val users = repository.getUser()
                 val user = users.find { it.emailId == s.emailId }
                 if (user == null) {
-                    _state.value = s.copy(
+                    _state.value = _state.value.copy(
                         loading = false,
                         toastMessage = "email not registered "
                     )
                     return@launch
                 }
                 if (user.password != s.password) {
-                    _state.value = s.copy(
+                    _state.value = _state.value.copy(
                         loading = false,
                         toastMessage = "wrong password "
                     )
                     return@launch
                 }
                 //sucess login
-                _state.value = s.copy(
+                _state.value =
+                        _state.value.copy(
                     loading = false,
                     loginSuccess = true,
                     toastMessage = "login successful"

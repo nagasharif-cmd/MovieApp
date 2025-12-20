@@ -74,7 +74,7 @@ fun LoginScreen(
     //navigation on success
     LaunchedEffect(state.loginSuccess) {
         if (state.loginSuccess) {
-            navController.navigate((NavRoutes.Login.route)) {
+            navController.navigate((NavRoutes.Home.route)) {
                 popUpTo(NavRoutes.Login.route) { inclusive = true }
             }
         }
@@ -147,7 +147,8 @@ fun LoginScreen(
 
 
                     Button(
-                        onClick = { viewmodel.onEvent(LoginEvent.Submit) },
+                        onClick = { viewmodel.onEvent(LoginEvent.Submit)},
+
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text("Login")

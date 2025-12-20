@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.movieapp.ui.Home.HomeScreen
 import com.example.movieapp.ui.login.LoginScreen
 import com.example.movieapp.ui.navigation.NavRoutes
 import com.example.movieapp.ui.signup.SignupScreen
@@ -31,7 +32,9 @@ class MainActivity : ComponentActivity() {
                     LoginScreen(navController)
                 }
                 composable(NavRoutes.Signup.route) {
-                    SignupScreen(navController) }
+                    SignupScreen(navController)}
+                composable (NavRoutes.Home.route){
+                    HomeScreen(navController) }
             }
         }
     }
