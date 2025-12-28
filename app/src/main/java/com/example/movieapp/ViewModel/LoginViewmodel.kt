@@ -1,8 +1,10 @@
-package com.example.movieapp.ui.login
+package com.example.movieapp.ViewModel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.movieapp.data.repositorry.ApiRepository
+import com.example.movieapp.ui.login.LoginEvent
+import com.example.movieapp.ui.login.LoginState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch

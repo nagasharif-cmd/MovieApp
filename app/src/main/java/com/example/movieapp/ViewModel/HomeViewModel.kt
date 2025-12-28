@@ -1,12 +1,9 @@
-package com.example.movieapp.ui.Home
+package com.example.movieapp.ViewModel
 
-import android.view.View
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.movieapp.data.remote.MovieRepository
+import com.example.movieapp.data.repositorry.MovieRepository
+import com.example.movieapp.ui.Home.HomeScreenState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -24,9 +21,9 @@ class HomeViewModel(private val repository: MovieRepository): ViewModel() {
 
         try {
             val trending =repository.getTrending()
-            val popular = repository.getPopular()
-            val topRated = repository.getTopRated()
-            val upcoming = repository.getUpcoming()
+            val popular = repository.getPopular(1)
+            val topRated = repository.getTopRated(1)
+            val upcoming = repository.getUpcoming(1)
 
             _uistate.update { it.copy(loading = false,
                 trending = trending,

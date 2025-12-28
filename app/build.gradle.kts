@@ -5,7 +5,9 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+  
     id("kotlin-kapt")
+
 }
 
 android {
@@ -39,12 +41,6 @@ android {
         buildConfigField("String","TMDB_AUTH",
             "\"$tmbdAuth\"")
 
-
-
-
-
-
-
     }
 
     buildTypes {
@@ -67,6 +63,7 @@ android {
         compose = true
         buildConfig=true
     }
+
 }
 
 dependencies {
@@ -125,5 +122,10 @@ dependencies {
 
     // Coil for images
     implementation("io.coil-kt:coil-compose:2.7.0")
+    implementation ("com.google.dagger:hilt-android:2.51")
+    kapt ("com.google.dagger:hilt-compiler:2.51")
+
+    implementation ("androidx.hilt:hilt-navigation-compose:1.2.0")
+
 
 }

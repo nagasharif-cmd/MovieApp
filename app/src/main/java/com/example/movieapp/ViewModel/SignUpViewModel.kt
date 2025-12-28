@@ -1,12 +1,12 @@
-package com.example.movieapp.ui.signup
+package com.example.movieapp.ViewModel
 
 
-import android.widget.Toast
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.movieapp.data.repositorry.ApiRepository
 import com.example.movieapp.domain.model.SignupRequest
+import com.example.movieapp.ui.signup.SignupEvent
+import com.example.movieapp.ui.signup.SignupState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
